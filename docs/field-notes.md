@@ -1,5 +1,7 @@
 # Field notes
 
+**English** · [Português](./field-notes.pt-BR.md)
+
 Three defects found while using the harness. All three were in the guards, the part meant to prevent defects.
 
 ## One flag blocked the safe command

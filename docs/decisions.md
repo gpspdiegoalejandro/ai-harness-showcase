@@ -1,6 +1,8 @@
 # Engineering decisions
 
-Six choices that shaped the harness. Each one lists what I rejected and what the choice costs.
+**English** · [Português](./decisions.pt-BR.md)
+
+Eight choices that shaped the harness. Each one lists what I rejected and what the choice costs.
 
 ## 1. The guard reminds; it does not run the tests
 
@@ -67,10 +69,30 @@ flowchart LR
 
 ## 6. One source, thin adapters
 
-**Situation.** The two assistants have different hook formats, tool names and ways of loading context. Two copies of the rules would drift apart.
+**Situation.** Each assistant has its own hook format, tool names and way of loading context. Separate copies of the rules would drift apart.
 
-**Decision.** Rules and guard logic exist once. Each assistant gets a thin adapter that translates its events into the shared logic, and tests cover both sides.
+**Decision.** Rules and guard logic exist once. Each assistant gets a thin adapter that translates its events into the shared logic, with tests for each adapter. Claude Code and Antigravity work this way today. Codex is the next one, and it will put the choice to the test: the rules should stay as they are, and the new part should be the adapter.
 
 **Rejected.** A separate harness for each assistant.
 
-**Cost.** Every change has to be considered for both assistants, and an adapter can break when one of them is updated.
+**Cost.** Every change has to be considered for every assistant, and an adapter can break when one of them is updated.
+
+## 7. Context is a budget
+
+**Situation.** The shared doctrine had grown to 101 KB. Every session paid for it, and so did every agent dispatched, before doing any work.
+
+**Decision.** Each text has to justify the context it takes. The doctrine kept what every session needs, the rest moved to references read at the right moment, and specialists received a short briefing of their own. The rules were moved, not weakened, and a script now guards the size.
+
+**Rejected.** Summarizing the rules to make them fit. A shorter rule that lost its condition costs more than the tokens it saves.
+
+**Cost.** An agent has to open the right reference at the right time, so where each rule lives becomes part of the design. The effect is in [Results](./results.md).
+
+## 8. A guard is tested by breaking it
+
+**Situation.** A passing test shows that the code satisfies the test. It does not show that the test would notice if the code were wrong.
+
+**Decision.** The tests of a guard have to fail when the guard is broken on purpose. Each planted fault must be caught by the case meant to catch it. The cases cover what must be allowed as well as what must be denied.
+
+**Rejected.** Using line coverage as proof. A line can run without anything checking its result.
+
+**Cost.** This kind of proof was slow enough to discourage its use. Restructuring the guards so that one case can run alone brought a full round from 53 minutes to 3.

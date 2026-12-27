@@ -1,6 +1,8 @@
 # Code excerpts
 
-Three short pieces, **rewritten for this page** to show how I approach the problem. They are simplified and are not the harness's source. Each one imports a module that is not published, so none of them runs as is.
+**English** · [Português](./excerpts.pt-BR.md)
+
+Three short pieces, **rewritten for this repository** to show how I approach the problem. They are simplified and are not the harness's source. Each one imports a module that is not published, so none of them runs as is.
 
 ## A denial that explains itself
 
